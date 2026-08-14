@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports - ScreenTime</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body data-page="reports">
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="index.html">ScreenTime</a>
+        <div class="nav-links">
+          <a href="dashboard.html" data-page="dashboard">Parent Dashboard</a>
+          <a href="child-dashboard.html" data-page="child-dashboard">Child Dashboard</a>
+          <a href="tasks.html" data-page="tasks">Task Submission</a>
+          <a href="reports.html" data-page="reports">Reports</a>
+          <span id="nav-role-slot"></span>
+          <a href="index.html" onclick="localStorage.removeItem('st_auth_role'); localStorage.removeItem('st_auth_child');">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="section page-title">
+        <p class="eyebrow">Usage &amp; rewards</p>
+        <h1>Reports</h1>
+        <p>A simple record of minutes earned, minutes spent, and how each screen session went.</p>
+      </section>
+
+      <section class="section">
+        <div class="stat-grid">
+          <div class="stat-card accent-moss">
+            <span class="stat-label">Approved minutes (all time)</span>
+            <strong id="report-approved-minutes" class="stat-value">--</strong>
+          </div>
+          <div class="stat-card accent-amber">
+            <span class="stat-label">Pending tasks</span>
+            <strong id="report-pending-tasks" class="stat-value">--</strong>
+          </div>
+          <div class="stat-card accent-dusk">
+            <span class="stat-label">Minutes remaining</span>
+            <strong id="report-remaining-minutes" class="stat-value">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section split-section">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">Balances</p>
+            <h2>Per child</h2>
+          </div>
+          <div id="report-per-child" class="data-list"></div>
+        </div>
+
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">Recent activity</p>
+            <h2>Session history</h2>
+          </div>
+          <div id="report-history" class="data-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

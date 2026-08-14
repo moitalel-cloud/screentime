@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parent Dashboard - ScreenTime</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="dashboard.html">ScreenTime</a>
+        <div class="nav-links">
+          <a href="dashboard.html" data-page="dashboard">Parent Dashboard</a>
+          <a href="tasks.html" data-page="tasks">All Tasks</a>
+          <a href="reports.html" data-page="reports">Reports</a>
+          <span id="nav-role-slot"></span>
+          <a href="index.html" onclick="localStorage.removeItem('st_auth_role'); localStorage.removeItem('st_auth_child');">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="section page-title">
+        <p class="eyebrow">Parent module</p>
+        <h1>Parent Dashboard</h1>
+        <p>Review what your kids have submitted, approve reward minutes, and see how screen time is being used.</p>
+      </section>
+
+      <section class="section">
+        <div class="stat-grid">
+          <div class="stat-card accent-dusk">
+            <span class="stat-label">Children</span>
+            <strong id="stat-children" class="stat-value">--</strong>
+          </div>
+          <div class="stat-card accent-amber">
+            <span class="stat-label">Pending tasks</span>
+            <strong id="stat-pending" class="stat-value">--</strong>
+          </div>
+          <div class="stat-card accent-moss">
+            <span class="stat-label">Approved tasks</span>
+            <strong id="stat-approved" class="stat-value">--</strong>
+          </div>
+          <div class="stat-card accent-clay">
+            <span class="stat-label">Minutes available</span>
+            <strong id="stat-minutes" class="stat-value">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section split-section">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">By child</p>
+            <h2>Status</h2>
+          </div>
+          <div id="child-status-grid" class="data-list"></div>
+        </div>
+
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">Needs you</p>
+            <h2>Review queue</h2>
+          </div>
+          <div id="review-queue" class="data-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

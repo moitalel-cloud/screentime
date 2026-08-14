@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScreenTime — Log in</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body data-page="login">
+    <main class="login-shell">
+      <div class="login-wrap">
+        <div class="login-hero">
+          <span class="brand">ScreenTime</span>
+          <h1>Screen time, earned — not just allowed.</h1>
+          <p>Kids submit tasks, parents approve them, and the phone only unlocks once time has actually been earned.</p>
+        </div>
+
+        <div class="role-grid">
+          <div class="role-card parent">
+            <div class="role-icon">P</div>
+            <h2>Parent</h2>
+            <p>Review submitted tasks, approve or reject reward minutes, and keep an eye on usage.</p>
+            <button id="parent-login-btn" class="button primary" type="button">Continue as Parent</button>
+          </div>
+
+          <div class="role-card child">
+            <div class="role-icon">C</div>
+            <h2>Child</h2>
+            <p>Submit a task, wait for approval, then unlock the phone for a timed session.</p>
+            <label for="child-login-select" style="font-size:0.85rem; font-weight:600; color:var(--ink-soft);">
+              I am
+            </label>
+            <select id="child-login-select"></select>
+            <button id="child-login-btn" class="button amber" type="button">Continue as Child</button>
+          </div>
+        </div>
+
+        <p class="demo-note" style="text-align:center; border-top:none; margin-top:2rem;">
+          Demo accounts only — no password required. Data is stored locally in this browser.
+        </p>
+      </div>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

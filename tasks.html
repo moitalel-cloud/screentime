@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Submission &amp; History - ScreenTime</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body data-page="tasks">
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="index.html">ScreenTime</a>
+        <div class="nav-links">
+          <a href="dashboard.html" data-page="dashboard">Parent Dashboard</a>
+          <a href="child-dashboard.html" data-page="child-dashboard">Child Dashboard</a>
+          <a href="tasks.html" data-page="tasks">Task History</a>
+          <a href="reports.html" data-page="reports">Reports</a>
+          <span id="nav-role-slot"></span>
+          <a href="index.html" onclick="localStorage.removeItem('st_auth_role'); localStorage.removeItem('st_auth_child');">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="section page-title">
+        <p class="eyebrow">All submissions</p>
+        <h1>Task History</h1>
+        <p>Every task ever submitted, with its current status. Parents see every child's tasks; children see their own.</p>
+      </section>
+
+      <section class="section">
+        <div id="task-filter-bar" class="button-row" style="margin-bottom:1.25rem;">
+          <button class="button primary small" data-filter="all">All</button>
+          <button class="button ghost small" data-filter="pending">Pending</button>
+          <button class="button ghost small" data-filter="approved">Approved</button>
+          <button class="button ghost small" data-filter="rejected">Rejected</button>
+        </div>
+        <div id="all-task-list" class="data-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

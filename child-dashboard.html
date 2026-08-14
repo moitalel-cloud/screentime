@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Child Dashboard - ScreenTime</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body data-page="child-dashboard">
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="child-dashboard.html">ScreenTime</a>
+        <div class="nav-links">
+          <a href="child-dashboard.html" data-page="child-dashboard">My Dashboard</a>
+          <a href="tasks.html" data-page="tasks">My Tasks</a>
+          <a href="reports.html" data-page="reports">My Reports</a>
+          <span id="nav-role-slot"></span>
+          <a href="index.html" onclick="localStorage.removeItem('st_auth_role'); localStorage.removeItem('st_auth_child');">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="section page-title">
+        <p class="eyebrow">Child module</p>
+<<<<<<< HEAD
+        <h1>Hi <span id="current-child-name">there</span> 👋</h1>
+=======
+        <h1>Hi <span id="current-child-name">there</span></h1>
+>>>>>>> 909a6826974b29192564ed95875f9426f18b564b
+        <p>Submit a task first. Once a parent approves it, the phone unlocks for a timed session.</p>
+      </section>
+
+      <section class="section split-section">
+        <div class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">Earn time</p>
+            <h2>Submit a task</h2>
+          </div>
+          <form id="task-form" class="form">
+            <input type="hidden" name="childId" />
+
+            <label>
+              Task title
+              <input name="title" type="text" placeholder="Example: Finished homework" required />
+            </label>
+
+            <label>
+              Description
+              <textarea name="description" placeholder="Explain what was completed" required></textarea>
+            </label>
+
+            <label>
+              Reward minutes requested
+              <input name="rewardMinutes" type="number" min="5" max="120" value="20" required />
+            </label>
+
+            <button class="button primary" type="submit">Submit Task</button>
+            <p id="task-response" class="form-response"></p>
+          </form>
+        </div>
+
+        <div class="phone-stack">
+          <div class="screen-status">
+            <p class="eyebrow">Session status</p>
+            <strong id="session-state">Locked</strong>
+            <span id="session-state-detail">Submit a task and wait for approval.</span>
+          </div>
+
+          <div class="screen-balance">
+            <p class="eyebrow">Phone access</p>
+            <strong id="child-minutes">--</strong>
+            <span>minutes approved and available</span>
+            <button id="use-time-button" class="button amber" type="button">Use 15 Minutes</button>
+            <p id="session-message" class="form-response"></p>
+            <p id="session-countdown"></p>
+          </div>
+
+          <!-- Locked phone overlay: covers only this phone card, not the task form -->
+          <div id="lock-overlay" class="lock-overlay">
+            <div class="lock-card">
+              <div class="lock-glyph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                </svg>
+              </div>
+              <h2>Phone Locked</h2>
+              <p>Submit a task on the left and wait for parent approval to earn screen time.</p>
+              <button id="lock-use-time-button" class="button amber" type="button">Use 15 Minutes</button>
+              <p class="lock-sub">Locks again automatically when your time runs out.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">My tasks</p>
+          <h2>Task status</h2>
+        </div>
+        <div id="child-task-list" class="data-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
